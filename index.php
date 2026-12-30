@@ -1,10 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (getenv('REPIT_DB_NAME') === false || getenv('REPIT_DB_NAME') === '') {
-    putenv('REPIT_DB_NAME=repit_sante_final');
-}
-
+// Nom de la base : config/database.php, ou REPIT_DB_NAME dans le fichier .env de chaque PC
 require_once __DIR__ . '/config/private.php';
 require_once __DIR__ . '/config/http.php';
 require_once __DIR__ . '/config/mailer.php';
