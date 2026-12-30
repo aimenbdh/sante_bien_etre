@@ -1,34 +1,60 @@
 <?php
+declare(strict_types=1);
+
 /**
- * Connexion PDO à MySQL (XAMPP) – Singleton
+ * Connexion PDO unique de l'application Répit Santé (base repit_sante_final).
+ * Expose getConnection(), get() et connect() pour compatibilité MVC entre tous les modules.
  */
-class Database
+final class Database
 {
-    private static string $host = 'localhost';
-    private static string $dbName = 'sante_bien_etre';
-    private static string $user = 'root';   // utilisateur par défaut de XAMPP
-    private static string $pass = '';       // mot de passe vide par défaut
-    private static ?PDO $pdo = null;
+    private static ?PDO $connection = null;
 
     public static function getConnection(): PDO
     {
-        if (self::$pdo === null) {
-            try {
-                self::$pdo = new PDO(
-                    'mysql:host=' . self::$host . ';dbname=' . self::$dbName . ';charset=utf8mb4',
-                    self::$user,
-                    self::$pass,
-                    [
-                        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-                        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                    ]
-                );
-            } catch (PDOException $e) {
-                die('<p style="font-family:sans-serif;color:#b00020">Erreur de connexion à la base : '
-                    . htmlspecialchars($e->getMessage())
-                    . '<br>Vérifiez que MySQL est démarré dans XAMPP et que la base <b>sante_bien_etre</b> est importée.</p>');
+        if (self::$connection === null) {
+            self::loadEnvFile();
+
+            $host = getenv('REPIT_DB_HOST') ?: getenv('DB_HOST') ?: '127.0.0.1';
+            $port = getenv('REPIT_DB_PORT') ?: getenv('DB_PORT') ?: '3306';
+            $name = getenv('REPIT_DB_NAME') ?: getenv('DB_NAME') ?: 'repit_sante_final';
+            $user = getenv('REPIT_DB_USER') ?: getenv('DB_USER') ?: 'root';
+            $password = getenv('REPIT_DB_PASSWORD');
+            if ($password === false) {
+                $password = getenv('DB_PASSWORD');
             }
+
+            self::$connection = new PDO(
+                "mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4",
+                $user,
+                $password === false ? '' : $password,
+                [
+                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                    PDO::ATTR_EMULATE_PREPARES => false,
+                ]
+            );
         }
-        return self::$pdo;
+
+        return self::$connection;
+    }
+
+    /** Alias pour les modules Articles / Commentaires / Demande de don. */
+    public static function get(): PDO
+    {
+        return self::getConnection();
+    }
+
+    /** Alias pour le module Sponsor & Événement. */
+    public static function connect(): PDO
+    {
+        return self::getConnection();
+    }
+
+    private static function loadEnvFile(): void
+    {
+        $private = __DIR__ . '/private.php';
+        if (is_file($private)) {
+            require_once $private;
+        }
     }
 }

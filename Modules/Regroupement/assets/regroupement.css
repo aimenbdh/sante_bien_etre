@@ -1,0 +1,46 @@
+/* Module Regroupement & Planification : tout est limité à .module-regroupement */
+.module-regroupement { color: #082653; }
+.module-regroupement h2 { margin: 0; font-size: 1.1rem; }
+.module-regroupement small { color: #5b6478; }
+.module-regroupement form { margin: 0; }
+.module-regroupement .rg-barre { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.module-regroupement .rg-barre p { margin: 0; }
+.module-regroupement .rg-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.module-regroupement .rg-filtres { display: flex; flex-wrap: wrap; gap: 8px; }
+.module-regroupement .rg-filtres a { padding: 6px 14px; border: 1px solid #f5c9dd; border-radius: 999px; background: #fff; color: #082653; font-weight: 700; text-decoration: none; }
+.module-regroupement .rg-filtres a.actif { background: #082653; border-color: #082653; color: #fff; }
+.module-regroupement .rg-recherche { display: flex; gap: 10px; margin-bottom: 18px; }
+.module-regroupement .rg-recherche input { flex: 1; min-width: 0; }
+.module-regroupement input, .module-regroupement select, .module-regroupement textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #d8cbd8; border-radius: 9px; background: #fff; color: #082653; font: inherit; }
+.module-regroupement .rg-btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border: 1px solid #d61f5f; border-radius: 10px; background: #d61f5f; color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.module-regroupement .rg-btn:hover { filter: brightness(.95); }
+.module-regroupement .rg-mini { padding: 6px 12px; font-size: .86rem; }
+.module-regroupement .rg-btn-clair { background: #fff; border-color: #d6b7cd; color: #082653; }
+.module-regroupement .rg-btn-vert { background: #e1fbfc; border-color: #9fe3e5; color: #00686c; }
+.module-regroupement .rg-btn-danger { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+.module-regroupement .rg-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 16px; }
+.module-regroupement .rg-carte { display: flex; flex-direction: column; padding: 18px 20px; border: 1px solid #f5c9dd; border-radius: 16px; background: #fff; box-shadow: 0 8px 22px rgba(8, 38, 83, .05); }
+.module-regroupement .rg-carte header { display: flex; align-items: flex-start; gap: 12px; }
+.module-regroupement .rg-carte header div { flex: 1; min-width: 0; }
+.module-regroupement .rg-carte p { margin: 12px 0; overflow-wrap: anywhere; }
+.module-regroupement .rg-carte dl { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; margin: 0 0 14px; font-size: .92rem; }
+.module-regroupement .rg-carte dt { color: #5b6478; }
+.module-regroupement .rg-carte dd { margin: 0; text-align: right; }
+.module-regroupement .rg-carte footer { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 14px; border-top: 1px solid #f3e6ed; }
+.module-regroupement .rg-badge { padding: 3px 11px; border-radius: 999px; font-size: .8rem; font-weight: 800; white-space: nowrap; }
+.module-regroupement .rg-rose { background: #d61f5f; color: #fff; }
+.module-regroupement .rg-turquoise { background: #e1fbfc; color: #00686c; }
+.module-regroupement .rg-gris { background: #eceef3; color: #4a5468; }
+.module-regroupement .rg-score { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #e1fbfc; font-weight: 800; }
+.module-regroupement .rg-proposition { display: flex; flex-direction: column; margin-bottom: 14px; padding: 10px 14px; border-radius: 12px; background: #e1fbfc; }
+.module-regroupement .rg-form { max-width: 720px; }
+.module-regroupement .rg-form label { margin: 14px 0 6px; font-weight: 700; }
+.module-regroupement .rg-form .rg-actions { margin-top: 20px; }
+.module-regroupement .rg-vide { padding: 28px; border: 1px dashed #f5c9dd; border-radius: 16px; background: #fff; text-align: center; }
+.module-regroupement .rg-charge { margin-bottom: 18px; }
+.module-regroupement .rg-defile { overflow-x: auto; margin: 10px 0; }
+.module-regroupement table { width: 100%; border-collapse: collapse; }
+.module-regroupement th, .module-regroupement td { padding: 10px 12px; border-bottom: 1px solid #f3e6ed; text-align: center; white-space: nowrap; }
+.module-regroupement th:first-child { text-align: left; }
+.module-regroupement td.occupe { background: #e1fbfc; }
+.module-regroupement td.complet { background: #fef2f2; color: #b91c1c; font-weight: 700; }
