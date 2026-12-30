@@ -176,6 +176,19 @@ body {
 .force span { display: block; height: 100%; width: 0; transition: .3s; border-radius: 6px; }
 .form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
 
+/* ---------- Planification ---------- */
+.charge { margin-bottom: 20px; }
+.table-defile { overflow-x: auto; }
+.charge table { width: 100%; border-collapse: collapse; }
+.charge th, .charge td { padding: 10px 12px; text-align: center; border-bottom: 1px solid #eef0f4; white-space: nowrap; }
+.charge th:first-child { text-align: left; }
+.charge th { color: var(--marine); }
+.charge td.occupe { background: var(--turquoise-pale); }
+.charge td.complet { background: #fdecec; color: var(--danger); font-weight: 700; }
+.raisons { list-style: none; margin: 8px 0; padding: 0; font-size: .87rem; color: var(--texte-2); }
+.raisons li { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
+.proposition { display: flex; flex-direction: column; background: var(--turquoise-pale); color: var(--marine); border-radius: 12px; padding: 10px 14px; margin: 8px 0 14px; }
+
 /* ---------- Messages flash ---------- */
 .flash { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-radius: 12px; margin-bottom: 16px; font-weight: 700; }
 .flash-succes { background: #e3f5ec; color: var(--vert); border: 1px solid #b6e3cb; }

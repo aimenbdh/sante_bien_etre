@@ -42,6 +42,9 @@ $scripts = [];
         </div>
         <p class="ligne"><?= icone('message') ?> <?= e(mb_strimwidth($d['commentaire'], 0, 90, '…')) ?></p>
         <p class="ligne"><?= icone('calendrier') ?> Souhaitée le <?= e(date('d/m/Y', strtotime($d['dateSouhaitee']))) ?></p>
+        <?php if ($d['statut'] === 'acceptee' && !empty($d['datePlanifiee'])): ?>
+        <p class="ligne"><?= icone('calendrier') ?> <b>Planifiée le <?= e(date('d/m/Y', strtotime($d['datePlanifiee']))) ?></b></p>
+        <?php endif; ?>
         <p class="ligne"><?= icone('user') ?> <?= $d['coordinateurNom'] ? 'Coordinateur : ' . e($d['coordinateurNom']) : 'Aucun coordinateur assigné' ?></p>
         <p class="ligne"><?= icone('horloge') ?> Envoyée : <?= e(dateFr($d['dateDemande'], true)) ?></p>
 

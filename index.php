@@ -9,6 +9,7 @@ $routes = [
     'accueil'     => 'AccueilController',
     'utilisateur' => 'UtilisateurController',
     'demande'     => 'DemandeRegroupementController',
+    'planification' => 'PlanificationController',
 ];
 
 $c = $_GET['c'] ?? 'accueil';

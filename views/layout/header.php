@@ -29,6 +29,7 @@
         <a href="index.php"                class="<?= $pageActive === 'accueil' ? 'actif' : '' ?>" <?= $pageActive === 'accueil' ? 'aria-current="page"' : '' ?>>Accueil</a>
         <a href="index.php?c=utilisateur"  class="<?= $pageActive === 'utilisateur' ? 'actif' : '' ?>" <?= $pageActive === 'utilisateur' ? 'aria-current="page"' : '' ?>>Utilisateurs</a>
         <a href="index.php?c=demande"      class="<?= $pageActive === 'demande' ? 'actif' : '' ?>" <?= $pageActive === 'demande' ? 'aria-current="page"' : '' ?>>Demandes de regroupement</a>
+        <a href="index.php?c=planification" class="<?= $pageActive === 'planification' ? 'actif' : '' ?>" <?= $pageActive === 'planification' ? 'aria-current="page"' : '' ?>>Planification</a>
     </nav>
 
     <div class="a11y" role="group" aria-label="Accessibilité">

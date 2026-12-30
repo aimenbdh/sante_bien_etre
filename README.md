@@ -47,6 +47,23 @@ mklink /J C:\xampp\htdocs\sante_bien_etre E:\khalile\sante_bien_etre
 ```
 Ainsi, tu modifies les fichiers dans VS Code (E:\khalile) et Apache les sert directement.
 
+## Métier avancé : planification intelligente
+
+Menu **Planification** (`index.php?c=planification`) :
+
+- **Score de priorité sur 100**, détaillé sur chaque carte : échéance (40 max),
+  attente (2 points par jour, 30 max), besoins repérés dans le commentaire
+  (10 points chacun, 30 max). Haute à partir de 60, moyenne à partir de 35.
+- **Proposition automatique** : premier jour ouvré disponible à partir de la date
+  souhaitée, avec le coordinateur le moins chargé. Un coordinateur déjà choisi est conservé.
+- **Capacité** : 3 demandes par coordinateur et par jour (`Planification::CAPACITE_JOUR`).
+- **Valider la proposition** ou **Tout planifier** : la demande passe à « Acceptée ».
+
+Fichiers : `models/Planification.php`, `controllers/PlanificationController.php`,
+`views/planification/index.php`.
+
+Base déjà importée ? Importer `database/migration_planification.sql` (les données sont conservées).
+
 ## Contrôle de saisie
 
 | Champ | Règle |

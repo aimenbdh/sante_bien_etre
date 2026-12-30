@@ -46,6 +46,7 @@ CREATE TABLE demande_regroupement (
   idDemande       INT AUTO_INCREMENT PRIMARY KEY,
   dateDemande     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   dateSouhaitee   DATE NOT NULL,
+  datePlanifiee   DATE NULL,
   commentaire     VARCHAR(500) NOT NULL,
   statut          ENUM('en_attente','acceptee','refusee') NOT NULL DEFAULT 'en_attente',
   idParcours      INT NOT NULL,
